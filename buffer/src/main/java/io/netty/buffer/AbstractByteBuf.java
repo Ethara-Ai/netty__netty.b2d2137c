@@ -920,7 +920,7 @@ public abstract class AbstractByteBuf extends ByteBuf {
     @Override
     public ByteBuf readBytes(ByteBuf dst, int length) {
         if (checkBounds) {
-            if (length > dst.writableBytes()) {
+            if (length >= dst.writableBytes()) {
                 throw new IndexOutOfBoundsException(String.format(
                         "length(%d) exceeds dst.writableBytes(%d) where dst is: %s", length, dst.writableBytes(), dst));
             }
