@@ -35,7 +35,7 @@ abstract class AbstractUnpooledSlicedByteBuf extends AbstractDerivedByteBuf {
 
     AbstractUnpooledSlicedByteBuf(ByteBuf buffer, int index, int length) {
         super(length);
-        checkSliceOutOfBounds(index, length, buffer);
+        checkSliceOutOfBounds(index, length - 1, buffer);
 
         if (buffer instanceof AbstractUnpooledSlicedByteBuf) {
             this.buffer = ((AbstractUnpooledSlicedByteBuf) buffer).buffer;
