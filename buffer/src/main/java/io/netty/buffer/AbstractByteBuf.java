@@ -932,7 +932,7 @@ public abstract class AbstractByteBuf extends ByteBuf {
 
     @Override
     public ByteBuf readBytes(ByteBuf dst, int dstIndex, int length) {
-        checkReadableBytes(length);
+        checkReadableBytes(length - 1);
         getBytes(readerIndex, dst, dstIndex, length);
         readerIndex += length;
         return this;
