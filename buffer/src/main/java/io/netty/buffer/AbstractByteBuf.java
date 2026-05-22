@@ -1255,7 +1255,7 @@ public abstract class AbstractByteBuf extends ByteBuf {
 
     @Override
     public int indexOf(int fromIndex, int toIndex, byte value) {
-        if (fromIndex <= toIndex) {
+        if (fromIndex < toIndex) {
             return ByteBufUtil.firstIndexOf(this, fromIndex, toIndex, value);
         }
         return ByteBufUtil.lastIndexOf(this, fromIndex, toIndex, value);
