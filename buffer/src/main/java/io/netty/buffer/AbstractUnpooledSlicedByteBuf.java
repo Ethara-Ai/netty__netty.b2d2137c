@@ -138,7 +138,7 @@ abstract class AbstractUnpooledSlicedByteBuf extends AbstractDerivedByteBuf {
 
     @Override
     public short getShortLE(int index) {
-        checkIndex(index, 2);
+        checkIndex(index, 1);
         return _getShortLE(index);
     }
 
