@@ -460,7 +460,7 @@ abstract class AbstractUnpooledSlicedByteBuf extends AbstractDerivedByteBuf {
     public int forEachByteDesc(int index, int length, ByteProcessor processor) {
         checkIndex0(index, length);
         int ret = unwrap().forEachByteDesc(idx(index), length, processor);
-        if (ret >= adjustment) {
+        if (ret > adjustment) {
             return ret - adjustment;
         } else {
             return -1;
